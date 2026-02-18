@@ -1,0 +1,5 @@
+]0;/home/rstudiorstudio@31b509724ec6:~$ [Krstudio@31b509724ec6:~$ ^V[KLeelaissakattaota[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kgit config --global user.name "Leelaissakattaota"
+]0;/home/rstudiorstudio@31b509724ec6:~$ git config --global user.email "attotaleelaissak@gmail.com"
+]0;/home/rstudiorstudio@31b509724ec6:~$ git init
+Initialized empty Git repository in /home/rstudio/.git/
+]0;/home/rstudiorstudio@31b509724ec6:~$ git add .

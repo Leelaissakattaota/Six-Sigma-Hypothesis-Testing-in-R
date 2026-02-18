@@ -1,0 +1,128 @@
+1771378710857:# Load Libraries & Functions
+1771378710892:source("https://pastebin.com/raw/d1UpgBxi")
+1771378753788:dt = fread("ContX vs ContY.csv")
+1771378765591:head(dt)
+1771378786034:x = dt$EngineSize
+1771378792012:y = dt$Mpg
+1771378812655:# Check Data Type
+1771378812686:class(x) ; class(y)
+1771378819258:summary(x) ; summary(y)
+1771378887340:graphics.off()
+1771378887371:plot(x, y, col = "blue", pch = 16,
+1771378887402:xlab = "Engine Size",
+1771378887432:ylab = "Miles Per Gallon")
+1771378896028:# Correlation Test
+1771378896059:cor(x, y , method = "pearson")
+1771379038562:model <- lm(y ~ x)
+1771379039467:summary(model) # Coeffs, R-Sq, etc
+1771379056978:dt = fread("ContX vs ContY.csv")
+1771379058288:x = dt$CarHeight
+1771379059074:y = dt$Mpg
+1771379306397:model <- lm(y ~ x)
+1771379306428:summary(model) # Coeffs, R-Sq, etc
+1771379513062:graphics.off()
+1771379513118:layout(matrix(c(1,2,3,4),2,2))
+1771379513149:plot(model, pch = 16, col = "blue")
+1771379609002:graphics.off()
+1771379609067:x0 = seq(min(x), max(x), length = 20)
+1771379609097:outp = as.data.frame(predict(model, newdata = list(x = x0), interval = "prediction"))
+1771379609133:outc = as.data.frame(predict(model, newdata = list(x = x0), interval = "confidence"))
+1771379609165:graphics.off()
+1771379609197:plot(x,y, col = "blue", pch = 16)     ## plot x-y scatter (blue)
+1771379609249:lines(x0, outp$fit, lwd = 2)
+1771379609281:lines(x0, outp$lwr, col = "red",   lwd = 1.5)
+1771379609313:lines(x0, outp$upr, col = "red",   lwd = 1.5 )
+1771379609344:lines(x0, outc$lwr, lwd = 1, lty = 2 )
+1771379609376:lines(x0, outc$upr, lwd = 1, lty = 2 )
+1771379672660:x1 = c(1339, 2499, 3499)
+1771379672689:predict(model, data.frame(x = x1), interval =  "prediction")
+1771379672723:predict(model, data.frame(x = x1), interval =  "confidence")
+1771379734318:dt = fread("ContX vs DiscY.csv")
+1771379735331:head(dt)
+1771379766900:x = dt$HrsStudy
+1771379766931:y = dt$ExamResult
+1771379796431:result = glm(y ~ x, family = "binomial")
+1771379796473:summary(result)
+1771379809944:graphics.off()
+1771379810005:plot(x, y, col = "blue", pch = 16)
+1771379810066:par(new = TRUE)
+1771379810096:plot(sort(x), sort(result$fitted.values), type = "l", col="red", lwd=2, xlab = "", ylab = "", axes = F)
+1771379810168:axis(side = 4)
+1771379820710:dt = fread("ContX vs DiscY.csv")
+1771379820774:x = dt$PrevGrade
+1771379820813:y = dt$ExamResult2
+1771380020340:result = glm(y ~ x, family = "binomial")
+1771380020404:summary(result)
+1771380052740:x = dt$PrevGrade
+1771380052775:y = dt$ExamResult
+1771380063707:result = glm(y ~ x, family = "binomial")
+1771380063740:summary(result)
+1771380114189:# *********************************************************
+1771380114218:# Task 3 - Chi-Sq Test (Discrete X, Discrete Y) -------
+1771380114250:dt = fread("DiscX vs DiscY.csv")
+1771380115183:head(dt)
+1771380189278:x = dt$PropType
+1771380189317:y = dt$Age
+1771380195827:unique(x)
+1771380195871:unique(y)
+1771380212586:table(x, y)
+1771380256118:summary(table(x, y))
+1771380256151:chisq.test(table(x, y))
+1771380276587:dt = fread("DiscX vs DiscY.csv")
+1771380276625:dt = droplevels(subset(dt, PropType != "Flat"))
+1771380348355:# ****************************************************************
+1771380348384:# Task 4 - Compare Groups (Discrete X, Continuous Y) -------
+1771380348412:dt = fread("DiscX vs ContY.csv")
+1771380350433:head(dt)
+1771380367858:dt = dt[order(dt$TransferDate),] # sort by date
+1771380371558:y1 = subset(dt, Age == "PreOwned")$Price
+1771380372260:y2 = subset(dt, Age == "NewBuild")$Price
+1771380405178:out = XMRChartX(y1, label = "Price")
+1771380453429:out = XMRChartX(y2, label = "Price")
+1771380544326:# Western Electric Rules for Stability
+1771380544512:browseURL("https://pasteboard.co/JDdF5q6.png")
+1771380544612:# Western Electric Rules for Stability
+1771380544712:browseURL("https://pasteboard.co/JDdF5q6.png")
+1771380545032:hist(y1, col = "gold2")
+1771380545072:hist(y2, col = "gold2")
+1771380545126:# Anderson Darling Normality - Needs "nortest" library (loaded)
+1771380545153:ad.test(y1)                       # p > 0.05 for Normality
+1771380545233:ad.test(y2)
+1771380545262:bartlett.test(Price ~ Age, data = dt)
+1771380545293:dt = fread("DiscX vs ContY.csv")
+1771380545325:dt = dt[order(dt$TransferDate),] # sort by date
+1771380545377:y1 = subset(dt, Duration == "Leasehold")$Price
+1771380545723:y2 = subset(dt, Duration == "Freehold")$Price
+1771380566216:dt = fread("DiscX vs ContY.csv")
+1771380567196:y1 = subset(dt, Age == "PreOwned")$Price
+1771380567863:y2 = subset(dt, Age == "NewBuild")$Price
+1771380575231:mean(y1)
+1771380576124:t.test(y1, mu = 450000)
+1771380616115:mean(y1)
+1771380616749:t.test(y1, mu = 450000)
+1771380621787:# Check Normality
+1771380621815:ad.test(y1)                       # p > 0.05 for Normality
+1771380626510:# When Non-Normal (1 Sample), Use Mann-Whitney (Wilcoxon Rank Sum)
+1771380626538:median(y1)
+1771380627222:wilcox.test(y1, mu = 380000, alternative = "two.sided")
+1771380637661:mean(y1); mean(y2)
+1771380643269:t.test(y1, y2, var.equal = TRUE)
+1771380647259:t.test(dt$Price ~ dt$Age, var.equal = TRUE)
+1771380650292:# Check Normality
+1771380650321:ad.test(y1)                       # p > 0.05 for Normality
+1771380650979:ad.test(y2)                       # p > 0.05 for Normality
+1771380653777:# Check Number of Samples
+1771380653804:length(y1); length(y2)
+1771380654135:# When Non-Normal (2 Sample), Use Wilcoxon Rank Sum (n <= 20)
+1771380654162:boxplot(Price ~ Age, dt, col = "gold2")
+1771380654942:median(y1); median(y2)
+1771380655901:wilcox.test(y1, y2, alternative = "two.sided")
+1771380657662:# Mood's Median Test
+1771380657691:mood.test(y1, y2, alternative = "two.sided")
+1771380658146:# ANOVA
+1771380658172:dt[, .(.N, AvgPrice = mean(Price)), by = PropType]
+1771380658819:boxplot(Price ~ PropType, dt, col = "gold2")
+1771380659454:summary(aov(dt$Price ~ dt$PropType))
+1771380660100:kruskal.test(dt$Price, dt$PropType)
+1771380660620:dt = fread("DiscX vs ContY.csv")
+1771380661900:# End of Guided Project
